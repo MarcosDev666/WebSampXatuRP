@@ -1,0 +1,472 @@
+/* XATU ROLEPLAY - User Control Panel (PCU) Stylesheet */
+
+.pcu-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Character Sidebar Card */
+.pcu-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-neon);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  position: sticky;
+  top: 95px;
+}
+
+.pcu-avatar-wrap {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.pcu-avatar-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 243, 255, 0.2), #070913);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 25px var(--neon-cyan-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  margin: 0 auto 12px;
+}
+
+.pcu-char-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.pcu-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.pcu-badge-admin { background: rgba(255, 59, 48, 0.2); border: 1px solid #ff3b30; color: #ff3b30; }
+.pcu-badge-vip { background: rgba(255, 170, 0, 0.2); border: 1px solid var(--neon-yellow); color: var(--neon-yellow); }
+.pcu-badge-default { background: rgba(0, 243, 255, 0.15); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
+
+/* HUD Vitals Bars */
+.pcu-vitals {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vital-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vital-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.vital-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+}
+
+.vital-fill {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.vital-fill.hp { background: linear-gradient(90deg, #ff0055, #ff3366); box-shadow: 0 0 8px rgba(255, 0, 85, 0.6); }
+.vital-fill.arm { background: linear-gradient(90deg, #0088ff, #00f3ff); box-shadow: 0 0 8px rgba(0, 243, 255, 0.6); }
+.vital-fill.hunger { background: linear-gradient(90deg, #ffaa00, #ffcc00); box-shadow: 0 0 8px rgba(255, 170, 0, 0.6); }
+
+/* Quick Currencies Box */
+.pcu-currency-box {
+  background: rgba(8, 11, 24, 0.9);
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.curr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.curr-row strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+/* PCU Navigation Subtabs */
+.pcu-nav-subtabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pcu-nav-btn {
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pcu-nav-btn:hover {
+  background: rgba(0, 243, 255, 0.08);
+  color: #ffffff;
+  border-color: var(--neon-cyan);
+}
+.pcu-nav-btn.active {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+/* Main PCU Content Section */
+.pcu-main-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-neon);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+  min-height: 540px;
+}
+
+.pcu-panel-header {
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pcu-panel-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #ffffff;
+}
+
+/* Overview Info Grid */
+.pcu-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.info-card .label {
+  font-size: 0.78rem;
+  font-family: var(--font-heading);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.info-card .val {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Inventory Grid (4x4 Slots) */
+.inventory-container {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.75rem;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.inv-slot {
+  aspect-ratio: 1;
+  background: rgba(8, 11, 24, 0.9);
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  padding: 6px;
+  user-select: none;
+}
+
+.inv-slot:hover {
+  transform: translateY(-2px);
+}
+
+.inv-slot.empty {
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+}
+
+.inv-slot.filled {
+  border-color: rgba(0, 243, 255, 0.4);
+}
+
+/* Rarities */
+.inv-slot.rarity-common { border-color: rgba(0, 255, 136, 0.4); }
+.inv-slot.rarity-common:hover { box-shadow: 0 0 12px var(--neon-green-glow); }
+
+.inv-slot.rarity-rare { border-color: rgba(0, 243, 255, 0.5); }
+.inv-slot.rarity-rare:hover { box-shadow: 0 0 15px var(--neon-cyan-glow); }
+
+.inv-slot.rarity-epic { border-color: rgba(157, 0, 255, 0.6); }
+.inv-slot.rarity-epic:hover { box-shadow: 0 0 18px var(--neon-purple-glow); }
+
+.inv-slot.rarity-legendary { border-color: rgba(255, 170, 0, 0.8); }
+.inv-slot.rarity-legendary:hover { box-shadow: 0 0 20px var(--neon-yellow-glow); }
+
+.inv-item-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.inv-item-name {
+  font-size: 0.65rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.inv-item-count {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: var(--neon-cyan);
+  color: #060914;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 10px;
+}
+
+/* Item Detail Inspection Card */
+.inv-detail-card {
+  background: rgba(12, 17, 36, 0.9);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 0 20px var(--neon-cyan-glow);
+}
+
+.pcu-item-preview {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 1.25rem;
+}
+
+.item-big-icon {
+  font-size: 3rem;
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-info h4 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.badge-rarity {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.badge-rarity.rarity-common { background: rgba(0, 255, 136, 0.2); color: var(--neon-green); }
+.badge-rarity.rarity-rare { background: rgba(0, 243, 255, 0.2); color: var(--neon-cyan); }
+.badge-rarity.rarity-epic { background: rgba(157, 0, 255, 0.2); color: #c471ed; }
+.badge-rarity.rarity-legendary { background: rgba(255, 170, 0, 0.2); color: var(--neon-yellow); }
+
+.item-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.item-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.pcu-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Vehicles List in PCU */
+.pcu-vehicle-card {
+  margin-bottom: 1.25rem;
+}
+
+.veh-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.veh-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.veh-icon {
+  font-size: 2rem;
+}
+
+.veh-plate {
+  font-family: monospace;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  border: 1px solid #333;
+}
+
+.veh-status-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.veh-badge {
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.badge-locked { background: rgba(255, 0, 127, 0.2); color: var(--neon-pink); border: 1px solid var(--neon-pink); }
+.badge-unlocked { background: rgba(0, 255, 136, 0.2); color: var(--neon-green); border: 1px solid var(--neon-green); }
+.badge-engine-on { background: rgba(0, 243, 255, 0.2); color: var(--neon-cyan); border: 1px solid var(--neon-cyan); }
+.badge-engine-off { background: rgba(255, 255, 255, 0.1); color: var(--text-muted); }
+
+.veh-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 1.25rem;
+}
+
+.veh-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* Banking Section */
+.banking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.bank-atm-card {
+  background: rgba(10, 14, 28, 0.9);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.bank-balance-display {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.empty-state-card {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-glass);
+  border-radius: 12px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 992px) {
+  .pcu-layout {
+    grid-template-columns: 1fr;
+  }
+  .inventory-container {
+    grid-template-columns: 1fr;
+  }
+  .banking-grid {
+    grid-template-columns: 1fr;
+  }
+}

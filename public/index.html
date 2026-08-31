@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XATU ROLEPLAY ✦ Servidor SA-MP 0.3.7 ✦ Neon Edition</title>
+  
+  <!-- SEO & Meta -->
+  <meta name="description" content="Servidor de SA-MP Roleplay de habla hispana con economía real, panel de control de usuario (PCU), facciones oficiales, mapa interactivo y estética neon cyberpunk.">
+  <meta name="theme-color" content="#00f3ff">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pcu.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/roulette.css">
+</head>
+<body data-neon="ultra">
+
+  <!-- Scanlines CRT Effect Overlay (Togglable) -->
+  <div id="scanlinesOverlay" class="scanlines-overlay hidden"></div>
+
+  <!-- Confetti Container for Roulette Wins -->
+  <div id="confettiContainer" class="confetti-container"></div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Server Broadcast Banner -->
+  <div id="serverBroadcastBanner" class="broadcast-banner hidden">
+    <div class="container">
+      <span id="broadcastText">📢 [ANUNCIO STAFF]: ¡Bienvenidos al servidor oficial de Xatu Roleplay v4.8!</span>
+    </div>
+  </div>
+
+  <!-- Quick Cyberpunk Settings & Status Sub-bar -->
+  <div class="settings-bar">
+    <div class="container settings-container">
+      <div class="settings-left">
+        <span class="text-cyan">✦ XATU ROLEPLAY SA-MP 0.3.7-R5</span>
+        <button id="radioStreamToggle" class="chip-btn" title="Alternar música de fondo ambient">
+          📻 Synth Radio: PAUSED
+        </button>
+        <div id="radioVisualizer" class="radio-visualizer">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="settings-right">
+        <button id="soundToggleBtn" class="chip-btn" title="Efectos de sonido interactivos">
+          🔊 Sonido: ON
+        </button>
+        <button id="neonModeToggle" class="chip-btn" title="Intensidad de resplandor neón">
+          ⚡ Neón: ULTRA
+        </button>
+        <button id="scanlinesToggle" class="chip-btn" title="Efecto de pantalla CRT retro">
+          📺 CRT: OFF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="brand-logo" onclick="window.app.switchTab('home')">
+        <div class="brand-icon-box">
+          <span>⚡</span>
+        </div>
+        <div class="brand-text-wrap">
+          <h1>XATU<span>RP</span></h1>
+          <span class="brand-tagline">SAN ANDREAS ROLEPLAY</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">🏠 Inicio</a></li>
+        <li><a href="#pcu" class="nav-link">🎮 Panel PCU</a></li>
+        <li><a href="#map" class="nav-link">🗺️ Radar GPS</a></li>
+        <li><a href="#roulette" class="nav-link">🎰 Ruleta Diaria</a></li>
+        <li><a href="#shop" class="nav-link">💎 Tienda VIP</a></li>
+        <li><a href="#factions" class="nav-link">🛡️ Facciones</a></li>
+        <li><a href="#rules" class="nav-link">📜 Normativas</a></li>
+        <li><a href="#news" class="nav-link">📰 Novedades</a></li>
+        <li><a href="#support" class="nav-link">🎫 Soporte</a></li>
+      </ul>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-right-actions">
+        <!-- Live Status Nav Pill -->
+        <div class="nav-status-pill" id="navServerStatusBadge" onclick="window.app.copyServerIP()" title="Click para copiar la IP">
+          <span class="live-pulse-dot"></span> ONLINE: 348/500
+        </div>
+
+        <!-- Auth Actions: Shown when logged out -->
+        <div id="navAuthActions" class="hidden">
+          <button class="neon-btn-small neon-btn-cyan" onclick="window.app.openModal('loginModal')">
+            Iniciar Sesión
+          </button>
+          <button class="neon-btn-small neon-btn-pink" onclick="window.app.openModal('registerModal')">
+            Registrarse
+          </button>
+        </div>
+
+        <!-- User Profile Badge: Shown when logged in -->
+        <div id="navUserBadge" class="nav-user-badge" onclick="window.app.switchTab('pcu')">
+          <div class="nav-user-avatar" id="navUserAvatar">👤</div>
+          <div class="nav-user-info">
+            <span class="nav-user-name" id="navUserName">Marcos_Escobar</span>
+            <span class="nav-user-role-badge badge-admin" id="navUserRole">STAFF / ADMIN</span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Hamburger -->
+        <button class="mobile-menu-btn" id="mobileMenuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 1: HOME / INICIO -->
+  <!-- ========================================================================= -->
+  <main id="view_home" class="view-section">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-grid">
+          <div class="hero-left-content">
+            <div class="hero-badge-tag">
+              <span>✦</span> TEMPORADA 2026 ✦ VERSIÓN 4.8 NEON SYNTH
+            </div>
+            <h1 class="hero-title">
+              VIVE TU PROPIA HISTORIA EN <span class="glow-cyan">LOS SANTOS</span> BAJO LAS LUCES DE <span class="glow-pink">NEÓN</span>
+            </h1>
+            <p class="hero-description">
+              Xatu Roleplay es la experiencia definitiva de SA-MP de habla hispana: economía realista, facciones legales e ilegales activas las 24 horas, sistema de personalización de neón y una comunidad dedicada a la interpretación de calidad.
+            </p>
+
+            <div class="hero-actions">
+              <button class="neon-btn neon-btn-cyan" onclick="window.app.connectDirectly()">
+                ⚡ ¡JUGAR AHORA! (SA-MP)
+              </button>
+              <button class="neon-btn neon-btn-pink" onclick="window.app.openModal('registerModal')">
+                📝 CERTIFICAR CUENTA
+              </button>
+              <a href="https://discord.gg/xaturp" target="_blank" class="neon-btn neon-btn-purple">
+                💬 DISCORD OFICIAL
+              </a>
+            </div>
+
+            <!-- Server IP Copy Bar -->
+            <div class="hero-ip-bar">
+              <span class="hero-ip-text">play.xaturp.com:7777</span>
+              <button class="neon-btn-small neon-btn-cyan" onclick="window.app.copyServerIP()">
+                📋 Copiar IP
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Live Monitor Card -->
+          <div class="hero-right-monitor">
+            <div class="hero-monitor-card tilt-card">
+              <div class="monitor-header">
+                <span class="monitor-title">MONITOR EN TIEMPO REAL</span>
+                <span class="nav-status-pill"><span class="live-pulse-dot"></span> EN LÍNEA</span>
+              </div>
+
+              <div class="monitor-players-count">
+                <span class="count-big" id="heroPlayersOnline">348</span>
+                <span class="count-max">/ <span id="heroMaxPlayers">500</span></span>
+                <span class="count-label">Ciudadanos Conectados</span>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="players-progress-track">
+                <div class="players-progress-fill" id="heroPlayersProgressBar" style="width: 70%"></div>
+              </div>
+
+              <div class="monitor-stats-grid">
+                <div class="stat-chip">
+                  <span class="chip-label">Latencia (Ping)</span>
+                  <span class="chip-val text-cyan" id="heroServerPing">38ms</span>
+                </div>
+                <div class="stat-chip">
+                  <span class="chip-label">Uptime Activo</span>
+                  <span class="chip-val text-green" id="heroServerUptime">284h 42m</span>
+                </div>
+                <div class="stat-chip">
+                  <span class="chip-label">Versión SA-MP</span>
+                  <span class="chip-val text-yellow">0.3.7-R5</span>
+                </div>
+              </div>
+
+              <div class="monitor-footer-actions">
+                <button class="neon-btn-small neon-btn-cyan w-100" onclick="window.app.switchTab('map')">
+                  🗺️ Ver Mapa Interactivo de San Andreas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Pillars Features Grid -->
+      <section class="section-features mt-4">
+        <div class="section-header">
+          <span class="section-tag">¿POR QUÉ ELEGIR XATU RP?</span>
+          <h2 class="section-title">CARACTERÍSTICAS EXCLUSIVAS</h2>
+          <p class="section-desc">Diseñado desde cero con scripts optimizados y sistemas inmersivos únicos.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card tilt-card">
+            <div class="feature-icon text-cyan">💼</div>
+            <h3>Economía Real y Balanceada</h3>
+            <p>Salarios calculados para una experiencia realista. Más de 15 trabajos legales e ilegales con progresión de niveles y contratos comerciales.</p>
+          </div>
+          <div class="feature-card tilt-card">
+            <div class="feature-icon text-pink">🏎️</div>
+            <h3>Tuning de Neones & Garajes</h3>
+            <p>Personaliza tus vehículos con kits de luces de neón bajo el chasis, suspensiones hidráulicas, nitro y matrículas personalizadas en Los Santos Customs.</p>
+          </div>
+          <div class="feature-card tilt-card">
+            <div class="feature-icon text-purple">🛡️</div>
+            <h3>Facciones con Jerarquía Real</h3>
+            <p>LSPD con patrullas tácticas, SAMD con sistema de reanimación avanzada, Gobierno y sindicatos mafiosos disputándose el control de la ciudad.</p>
+          </div>
+          <div class="feature-card tilt-card">
+            <div class="feature-icon text-green">🎰</div>
+            <h3>Ruleta Diaria & Eventos</h3>
+            <p>Gira la Ruleta Neón cada 24 horas para ganar dinero IC, skins exclusivas, pases VIP y objetos legendarios directamente en tu inventario.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Grid: Rankings & News Preview -->
+      <section class="mt-4">
+        <div class="home-split-grid">
+          <!-- Top Rankings -->
+          <div class="ranking-card">
+            <div class="pcu-panel-header">
+              <h2>🏆 Cuadro de Honor</h2>
+              <span class="badge-category text-cyan">LOS SANTOS TOP</span>
+            </div>
+            <h4 class="text-cyan mb-2" style="margin-bottom: 10px;">⏳ Top Ciudadanos con Más Horas</h4>
+            <div id="topHoursList"></div>
+
+            <h4 class="text-green mt-3 mb-2" style="margin-bottom: 10px;">💰 Top Fortuna y Economía</h4>
+            <div id="topWealthList"></div>
+          </div>
+
+          <!-- Recent Changelogs -->
+          <div class="ranking-card">
+            <div class="pcu-panel-header">
+              <h2>⚡ Registro de Actualizaciones</h2>
+              <button class="neon-btn-small neon-btn-pink" onclick="window.app.switchTab('news')">Ver Todas</button>
+            </div>
+            <div id="changelogsContainer"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 2: PCU / USER CONTROL PANEL -->
+  <!-- ========================================================================= -->
+  <main id="view_pcu" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PANEL DE CONTROL DE USUARIO (PCU)</span>
+        <h2 class="section-title">FICHA DE PERSONAJE & GESTIÓN</h2>
+        <p class="section-desc">Administra tu inventario, garaje, cuenta bancaria, propiedades y estadísticas de rol en tiempo real.</p>
+      </div>
+
+      <!-- Guest Notice if not logged in -->
+      <div id="pcuGuestNotice" class="empty-state-card hidden">
+        <div class="empty-icon text-cyan">🔒</div>
+        <h3>Acceso Restringido al PCU</h3>
+        <p class="text-muted" style="margin-bottom: 1.5rem;">Debes iniciar sesión con tu cuenta de personaje para acceder a tu panel de control.</p>
+        <button class="neon-btn neon-btn-cyan" onclick="window.app.openModal('loginModal')">
+          Iniciar Sesión Ahora
+        </button>
+      </div>
+
+      <!-- PCU Layout -->
+      <div id="pcuContent" class="pcu-layout">
+        <!-- Sidebar Character Card -->
+        <aside class="pcu-sidebar">
+          <div class="pcu-avatar-wrap">
+            <div class="pcu-avatar-circle" id="pcuSkinAvatar">👤</div>
+            <h3 class="pcu-char-name" id="pcuCharName">Marcos Escobar</h3>
+            <span class="pcu-badge pcu-badge-admin" id="pcuRoleBadge">STAFF / ADMIN</span>
+            <span class="form-hint" id="pcuSkinName">Skin: Comisario LSPD (ID: 280)</span>
+          </div>
+
+          <!-- HUD Vitals -->
+          <div class="pcu-vitals">
+            <div class="vital-row">
+              <div class="vital-meta">
+                <span class="text-pink">❤️ Salud (HP)</span>
+                <span id="pcuHpText">100%</span>
+              </div>
+              <div class="vital-track">
+                <div class="vital-fill hp" id="pcuHpBar" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="vital-row">
+              <div class="vital-meta">
+                <span class="text-cyan">🛡️ Blindaje (Kevlar)</span>
+                <span id="pcuArmText">100%</span>
+              </div>
+              <div class="vital-track">
+                <div class="vital-fill arm" id="pcuArmBar" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="vital-row">
+              <div class="vital-meta">
+                <span class="text-yellow">🍗 Hambre / Energía</span>
+                <span id="pcuHungerText">85%</span>
+              </div>
+              <div class="vital-track">
+                <div class="vital-fill hunger" id="pcuHungerBar" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Currency Box -->
+          <div class="pcu-currency-box">
+            <div class="curr-row">
+              <span class="text-muted">Dinero en Mano:</span>
+              <strong class="text-green" id="pcuStatCash">$16,500,000</strong>
+            </div>
+            <div class="curr-row">
+              <span class="text-muted">Cuenta Bancaria:</span>
+              <strong class="text-cyan" id="pcuStatBank">$32,000,000</strong>
+            </div>
+            <div class="curr-row">
+              <span class="text-muted">Xatu Coins:</span>
+              <strong class="text-pink" id="pcuStatCoins">8,500 XC</strong>
+            </div>
+          </div>
+
+          <!-- Subtabs Navigation -->
+          <nav class="pcu-nav-subtabs">
+            <button class="pcu-nav-btn active" data-tab="overview" onclick="window.pcuManager.switchSubTab('overview')">
+              📊 Información General
+            </button>
+            <button class="pcu-nav-btn" data-tab="inventory" onclick="window.pcuManager.switchSubTab('inventory')">
+              🎒 Mochila & Inventario
+            </button>
+            <button class="pcu-nav-btn" data-tab="garage" onclick="window.pcuManager.switchSubTab('garage')">
+              🏎️ Garaje de Vehículos
+            </button>
+            <button class="pcu-nav-btn" data-tab="banking" onclick="window.pcuManager.switchSubTab('banking')">
+              🏦 Banca & Cajero ATM
+            </button>
+            <button class="pcu-nav-btn" data-tab="properties" onclick="window.pcuManager.switchSubTab('properties')">
+              🏢 Propiedades & Negocios
+            </button>
+            <button class="pcu-nav-btn" data-tab="penalties" onclick="window.pcuManager.switchSubTab('penalties')">
+              ⚖️ Historial de Sanciones
+            </button>
+            <button class="pcu-nav-btn" id="pcuTabAdminBtn" data-tab="admin" onclick="window.pcuManager.switchSubTab('admin')">
+              🛡️ Herramientas Staff
+            </button>
+            <button class="pcu-nav-btn text-pink" onclick="window.authManager.logout()">
+              🚪 Cerrar Sesión
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main PCU Panel -->
+        <div class="pcu-main-panel">
+          
+          <!-- SUBTAB: OVERVIEW -->
+          <div id="pcuTab_overview" class="pcu-subtab">
+            <div class="pcu-panel-header">
+              <h2>Información del Ciudadano</h2>
+              <button class="neon-btn-small neon-btn-purple" onclick="window.app.openModal('loginModal')">
+                🔄 Cambiar de Cuenta
+              </button>
+            </div>
+
+            <div class="pcu-info-grid">
+              <div class="info-card">
+                <span class="label">Nivel de Personaje</span>
+                <span class="val text-cyan" id="pcuCharLevel">48</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Horas Jugadas</span>
+                <span class="val text-green" id="pcuCharHours">1420 hrs</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Facción Actual</span>
+                <span class="val text-yellow" id="pcuCharFaction">Los Santos Police Dept</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Rango Faccionario</span>
+                <span class="val" id="pcuDetailFactionRank">Comisario General</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Trabajo Principal</span>
+                <span class="val text-cyan" id="pcuCharJob">Oficial de Seguridad</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Membresía VIP</span>
+                <span class="val text-pink" id="pcuCharVip">Supreme</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Edad / Género</span>
+                <span class="val" id="pcuDetailAge">36 años</span> • <span id="pcuDetailGender">Masculino</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Origen / Ciudadanía</span>
+                <span class="val" id="pcuDetailOrigin">Los Santos</span>
+              </div>
+              <div class="info-card">
+                <span class="label">Próximo Paycheck</span>
+                <span class="val text-green" id="pcuPaycheckTimer">24 min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB: INVENTORY -->
+          <div id="pcuTab_inventory" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>Mochila Táctica (16 Slots)</h2>
+              <span class="form-hint">Haz clic en cualquier objeto para equipar, usar o transferir.</span>
+            </div>
+
+            <div class="inventory-container">
+              <div class="inv-grid" id="pcuInventoryGrid"></div>
+              <div id="pcuItemDetail" class="inv-detail-card hidden"></div>
+            </div>
+          </div>
+
+          <!-- SUBTAB: GARAGE -->
+          <div id="pcuTab_garage" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>Mis Vehículos Registrados</h2>
+              <button class="neon-btn-small neon-btn-cyan" onclick="window.app.switchTab('shop')">
+                + Comprar Nuevo Coche
+              </button>
+            </div>
+            <div id="pcuGarageList"></div>
+          </div>
+
+          <!-- SUBTAB: BANKING -->
+          <div id="pcuTab_banking" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>Banca Electrónica de San Andreas</h2>
+              <span class="badge-category text-cyan">RED INTERBANCARIA</span>
+            </div>
+
+            <div class="banking-grid">
+              <!-- ATM Terminal -->
+              <div class="bank-atm-card">
+                <h3 style="margin-bottom: 1rem;">🏧 Cajero Automático ATM</h3>
+                <div class="bank-balance-display">
+                  <div>
+                    <span class="form-hint">Efectivo en Mano</span>
+                    <strong class="text-green" id="bankCashVal">$16,500,000</strong>
+                  </div>
+                  <div>
+                    <span class="form-hint">Saldo Bancario</span>
+                    <strong class="text-cyan" id="bankAccVal">$32,000,000</strong>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Monto de Operación ($):</label>
+                  <input type="number" id="bankAmountInput" class="form-input" placeholder="Ej: 50000" min="1">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                  <button class="neon-btn-small neon-btn-green w-100" onclick="window.pcuManager.depositMoney(document.getElementById('bankAmountInput').value)">
+                    📥 Depositar
+                  </button>
+                  <button class="neon-btn-small neon-btn-cyan w-100" onclick="window.pcuManager.withdrawMoney(document.getElementById('bankAmountInput').value)">
+                    📤 Retirar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Wire Transfer -->
+              <div class="bank-atm-card">
+                <h3 style="margin-bottom: 1rem;">💸 Transferencia Directa</h3>
+                <div class="form-group">
+                  <label class="form-label">Nombre_Apellido del Destinatario:</label>
+                  <input type="text" id="transferTargetInput" class="form-input" placeholder="Ej: Dante_Vance">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Monto a Enviar ($):</label>
+                  <input type="number" id="transferAmountInput" class="form-input" placeholder="Ej: 100000" min="1">
+                </div>
+                <button class="neon-btn neon-btn-yellow w-100" onclick="window.pcuManager.transferBankMoney(document.getElementById('transferTargetInput').value, document.getElementById('transferAmountInput').value)">
+                  🚀 Enviar Transferencia
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB: PROPERTIES -->
+          <div id="pcuTab_properties" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>Propiedades & Negocios Inmobiliarios</h2>
+            </div>
+            <div id="pcuPropertiesList"></div>
+          </div>
+
+          <!-- SUBTAB: PENALTIES -->
+          <div id="pcuTab_penalties" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>Expediente Administrativo & Sanciones</h2>
+            </div>
+            <div id="pcuPenaltiesList"></div>
+          </div>
+
+          <!-- SUBTAB: ADMIN PANEL -->
+          <div id="pcuTab_admin" class="pcu-subtab hidden">
+            <div class="pcu-panel-header">
+              <h2>🛡️ Herramientas de Administración (Staff Only)</h2>
+              <span class="pcu-badge pcu-badge-admin">MODO STAFF ACTIVO</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Emitir Anuncio Global en Servidor / Web:</label>
+              <div style="display: flex; gap: 10px;">
+                <input type="text" id="adminBroadcastInput" class="form-input" placeholder="Escribe el mensaje de anuncio...">
+                <button class="neon-btn-small neon-btn-pink" onclick="window.pcuManager.adminBroadcast(document.getElementById('adminBroadcastInput').value)">
+                  📢 Transmitir
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label class="form-label">Herramientas de Depuración Económica (Sandbox):</label>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="neon-btn-small neon-btn-green" onclick="window.pcuManager.adminGiveTestFunds()">
+                  💵 Acreditar +$500k y +2500 XC de Prueba
+                </button>
+                <button class="neon-btn-small neon-btn-cyan" onclick="window.rouletteManager.resetCooldown()">
+                  ⏱️ Resetear Cooldown de Ruleta
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 3: INTERACTIVE MAP & RADAR -->
+  <!-- ========================================================================= -->
+  <main id="view_map" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SISTEMA DE RADAR GPS</span>
+        <h2 class="section-title">MAPA INTERACTIVO DE SAN ANDREAS</h2>
+        <p class="section-desc">Localiza comisarías, hospitales, sedes de facciones, concesionarios y empleos en tiempo real.</p>
+      </div>
+
+      <div class="map-page-layout">
+        <!-- Radar Viewport -->
+        <div class="map-radar-viewport" id="mapViewport">
+          <!-- Radar Sweep Line -->
+          <div class="radar-sweep"></div>
+
+          <!-- Grid Rings -->
+          <div class="radar-grid-rings">
+            <div class="radar-ring ring-1"></div>
+            <div class="radar-ring ring-2"></div>
+            <div class="radar-ring ring-3"></div>
+            <div class="radar-ring ring-4"></div>
+            <div class="radar-crosshair-h"></div>
+            <div class="radar-crosshair-v"></div>
+          </div>
+
+          <!-- SVG Visual Canvas Map -->
+          <div class="map-canvas-wrap" id="mapSvgCanvas">
+            <svg class="map-svg-background" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="oceanGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#070c1e" />
+                  <stop offset="100%" stop-color="#03050c" />
+                </radialGradient>
+                <linearGradient id="landGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#121a36" />
+                  <stop offset="100%" stop-color="#0a0f22" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ocean Base -->
+              <rect width="1000" height="800" fill="url(#oceanGlow)" />
+
+              <!-- Landmasses (Los Santos, San Fierro, Las Venturas Styled) -->
+              <!-- South Island (Los Santos / Red County) -->
+              <path d="M 300 350 Q 380 320 520 340 T 780 420 Q 860 520 820 680 T 600 780 Q 450 780 380 720 T 260 550 Z" fill="url(#landGlow)" stroke="rgba(0, 243, 255, 0.3)" stroke-width="2" />
+              <!-- North East Island (Las Venturas / Bone County) -->
+              <path d="M 540 80 Q 720 60 880 120 T 920 320 Q 820 400 680 360 T 520 250 Z" fill="url(#landGlow)" stroke="rgba(255, 170, 0, 0.3)" stroke-width="2" />
+              <!-- North West Island (San Fierro / Tierra Robada) -->
+              <path d="M 120 120 Q 320 100 450 200 T 420 420 Q 250 460 140 380 T 100 220 Z" fill="url(#landGlow)" stroke="rgba(255, 0, 127, 0.3)" stroke-width="2" />
+
+              <!-- Neon Arterial Highways -->
+              <path d="M 280 500 Q 450 480 620 560 T 800 640" fill="none" stroke="rgba(0, 243, 255, 0.4)" stroke-width="3" stroke-dasharray="6,4" />
+              <path d="M 580 550 L 580 200 Q 640 140 760 160" fill="none" stroke="rgba(255, 0, 127, 0.4)" stroke-width="3" stroke-dasharray="6,4" />
+              <path d="M 280 300 Q 400 240 540 220" fill="none" stroke="rgba(0, 255, 136, 0.4)" stroke-width="2" stroke-dasharray="4,4" />
+
+              <!-- District Text Labels -->
+              <text x="600" y="580" fill="rgba(0, 243, 255, 0.7)" font-family="Orbitron" font-size="16" font-weight="bold">LOS SANTOS</text>
+              <text x="680" y="200" fill="rgba(255, 170, 0, 0.7)" font-family="Orbitron" font-size="16" font-weight="bold">LAS VENTURAS</text>
+              <text x="220" y="260" fill="rgba(255, 0, 127, 0.7)" font-family="Orbitron" font-size="16" font-weight="bold">SAN FIERRO</text>
+              <text x="700" y="650" fill="rgba(0, 255, 136, 0.5)" font-family="Rajdhani" font-size="12">Ganton / Idlewood</text>
+              <text x="520" y="500" fill="rgba(255, 255, 255, 0.4)" font-family="Rajdhani" font-size="12">Vinewood Hills</text>
+            </svg>
+
+            <!-- Dynamic Interactive Pins Layer -->
+            <div class="map-pins-layer" id="mapPinsLayer"></div>
+          </div>
+
+          <!-- HUD Zoom Controls -->
+          <div class="map-hud-controls">
+            <button class="hud-control-btn" id="mapZoomIn" title="Acercar">+</button>
+            <button class="hud-control-btn" id="mapZoomOut" title="Alejar">-</button>
+            <button class="hud-control-btn" id="mapZoomReset" title="Restablecer vista">⟲</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Locations Directory -->
+        <aside class="map-sidebar">
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <input type="text" id="mapSearchInput" class="form-input" placeholder="🔍 Buscar lugar, facción o empleo...">
+          </div>
+
+          <!-- Filter Category Pills -->
+          <div class="map-filters-bar">
+            <button class="map-filter-btn active" data-filter="all" onclick="window.mapManager.filterCategory('all')">Todos</button>
+            <button class="map-filter-btn" data-filter="facciones" onclick="window.mapManager.filterCategory('facciones')">Facciones</button>
+            <button class="map-filter-btn" data-filter="trabajos" onclick="window.mapManager.filterCategory('trabajos')">Trabajos</button>
+            <button class="map-filter-btn" data-filter="interes" onclick="window.mapManager.filterCategory('interes')">Interés</button>
+            <button class="map-filter-btn" data-filter="ilegal" onclick="window.mapManager.filterCategory('ilegal')">Ilegal</button>
+          </div>
+
+          <!-- Directory List -->
+          <div class="map-directory-list" id="mapDirectoryList"></div>
+
+          <!-- Selected Location Briefing -->
+          <div id="mapLocationCard" class="map-location-card hidden"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 4: NEON ROULETTE / LUCKY WHEEL -->
+  <!-- ========================================================================= -->
+  <main id="view_roulette" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CASINO & RECOMPENSAS DIARIAS</span>
+        <h2 class="section-title">RULETA NEÓN DE LA SUERTE</h2>
+        <p class="section-desc">Gira la ruleta cada 24 horas y gana dinero en efectivo, Xatu Coins, membresías VIP y armas de alto calibre.</p>
+      </div>
+
+      <div class="roulette-wrapper">
+        <div class="roulette-stage">
+          <!-- Neon Arrow Pointer -->
+          <div class="roulette-pointer"></div>
+          <!-- HTML5 Canvas -->
+          <canvas id="rouletteCanvas" width="440" height="440" class="roulette-canvas"></canvas>
+        </div>
+
+        <div class="roulette-controls">
+          <button id="spinRouletteBtn" class="neon-btn neon-btn-pink roulette-spin-btn" onclick="window.rouletteManager.spin()">
+            ✨ ¡GIRAR RULETA GRATIS! ✨
+          </button>
+
+          <div class="roulette-timer-card">
+            <span id="rouletteTimerText" class="timer-ready text-green">🟢 ¡Tirada diaria disponible ahora mismo!</span>
+          </div>
+
+          <button class="chip-btn mt-2" onclick="window.rouletteManager.resetCooldown()" title="Resetear temporizador para pruebas">
+            ⏱️ Reiniciar Cooldown (Modo Sandbox)
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 5: VIP STORE & COIN TOP-UP -->
+  <!-- ========================================================================= -->
+  <main id="view_shop" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">MEMBRESÍAS & SERVICIOS EXCLUSIVOS</span>
+        <h2 class="section-title">TIENDA VIP DE SAN ANDREAS</h2>
+        <p class="section-desc">Apoya el mantenimiento del servidor y desbloquea multiplicadores de experiencia, vehículos de lujo y plazas prioritarias.</p>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <button class="neon-btn neon-btn-cyan" onclick="window.shopManager.openCoinTopupModal()">
+          💎 Recargar Xatu Coins (Monedas VIP)
+        </button>
+      </div>
+
+      <!-- VIP Packages Grid -->
+      <div class="vip-grid" id="shopVipContainer"></div>
+
+      <!-- Extra Services Section -->
+      <div class="mt-4">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <h3 class="section-title" style="font-size: 1.8rem;">Servicios Adicionales</h3>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon text-cyan">🏷️</div>
+            <h3>Cambio de Nombre (Namechange)</h3>
+            <p>Modifica el Nombre_Apellido de tu personaje manteniendo todo tu dinero, vehículos y propiedades intactos.</p>
+            <div style="margin-top: 1rem;">
+              <input type="text" id="shopNewNameInput" class="form-input" placeholder="Nuevo_Nombre" style="margin-bottom: 8px;">
+              <button class="neon-btn-small neon-btn-cyan w-100" onclick="window.shopManager.changeNameService(document.getElementById('shopNewNameInput').value)">
+                Comprar por 300 XC
+              </button>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon text-pink">🚗</div>
+            <h3>Matrícula Personalizada</h3>
+            <p>Personaliza las placas de tus coches con tu texto o apodo favorito de hasta 8 caracteres.</p>
+            <div style="margin-top: 1rem;">
+              <input type="text" id="shopPlateInput" class="form-input" placeholder="Ej: XATU-99" style="margin-bottom: 8px;">
+              <button class="neon-btn-small neon-btn-pink w-100" onclick="window.app.showToast('¡Matrícula configurada para tu próximo vehículo!', 'success')">
+                Comprar por 200 XC
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 6: FACTIONS DIRECTORY -->
+  <!-- ========================================================================= -->
+  <main id="view_factions" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ORGANIZACIONES & CUERPOS DEL ESTADO</span>
+        <h2 class="section-title">DIRECTORIO DE FACCIONES</h2>
+        <p class="section-desc">Conoce las facciones oficiales que lideran el orden y el submundo de Los Santos y envía tu postulación.</p>
+      </div>
+
+      <!-- Filter bar -->
+      <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 2rem;">
+        <button class="neon-btn-small neon-btn-cyan faction-filter-btn active" data-filter="all" onclick="window.factionsManager.filterFactions('all')">
+          Todas las Facciones
+        </button>
+        <button class="neon-btn-small neon-btn-green faction-filter-btn" data-filter="legal" onclick="window.factionsManager.filterFactions('legal')">
+          Legales / Estatales
+        </button>
+        <button class="neon-btn-small neon-btn-pink faction-filter-btn" data-filter="illegal" onclick="window.factionsManager.filterFactions('illegal')">
+          Ilegales / Bandas & Mafias
+        </button>
+      </div>
+
+      <div class="factions-grid" id="factionsGridContainer"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 7: RULES & ACADEMY -->
+  <!-- ========================================================================= -->
+  <main id="view_rules" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">NORMATIVAS OFICIALES & ACADEMIA DE ROL</span>
+        <h2 class="section-title">GUÍA DE ROL & SIMULADOR</h2>
+        <p class="section-desc">Aprende los conceptos fundamentales de San Andreas Roleplay y practica con situaciones reales de juego.</p>
+      </div>
+
+      <div class="rules-layout">
+        <!-- Rules List & Search -->
+        <div class="rules-main-wrap">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <input type="text" id="ruleSearchInput" class="form-input" placeholder="🔍 Buscar por término (DM, PG, MG, RK, CK, Car Jacking...)">
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <button class="map-filter-btn rule-filter-btn active" data-cat="all" onclick="window.rulesManager.filterRules('all')">Todas</button>
+            <button class="map-filter-btn rule-filter-btn" data-cat="Básicas" onclick="window.rulesManager.filterRules('Básicas')">Básicas</button>
+            <button class="map-filter-btn rule-filter-btn" data-cat="Combate" onclick="window.rulesManager.filterRules('Combate')">Combate</button>
+            <button class="map-filter-btn rule-filter-btn" data-cat="Vehículos" onclick="window.rulesManager.filterRules('Vehículos')">Vehículos</button>
+            <button class="map-filter-btn rule-filter-btn" data-cat="Avanzadas" onclick="window.rulesManager.filterRules('Avanzadas')">Avanzadas</button>
+          </div>
+
+          <div class="rules-list" id="rulesListContainer"></div>
+        </div>
+
+        <!-- Interactive Scenario Academy -->
+        <aside class="academy-sidebar">
+          <div class="pcu-panel-header">
+            <h3>🎓 Academia de Rol</h3>
+            <span class="badge-category text-green">SIMULADOR IC</span>
+          </div>
+          <p class="form-hint" style="margin-bottom: 1.25rem;">Pon a prueba tu criterio seleccionando la respuesta correcta en cada caso real.</p>
+          <div id="academyScenariosContainer"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 8: NEWS & CHANGELOGS -->
+  <!-- ========================================================================= -->
+  <main id="view_news" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">REGISTRO DE CAMBIOS & NOVEDADES</span>
+        <h2 class="section-title">NOTICIAS DE XATU ROLEPLAY</h2>
+        <p class="section-desc">Mantente al tanto de las últimas actualizaciones del gamemode y eventos de la comunidad.</p>
+      </div>
+
+      <div id="newsDetailedContainer" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Injected via changelogs -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 9: SUPPORT & TICKETS -->
+  <!-- ========================================================================= -->
+  <main id="view_support" class="view-section hidden">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CENTRO DE ASISTENCIA & TICKETS</span>
+        <h2 class="section-title">SOPORTE AL CIUDADANO</h2>
+        <p class="section-desc">¿Tienes dudas, problemas con tus compras o reportes de bugs? Contacta directamente al equipo administrativo.</p>
+      </div>
+
+      <div class="support-layout">
+        <!-- Sidebar Tickets List -->
+        <aside class="tickets-sidebar">
+          <button class="neon-btn neon-btn-cyan w-100" onclick="window.app.openModal('createTicketModal')">
+            + Crear Nuevo Ticket
+          </button>
+          <div class="tickets-list" id="ticketsListContainer"></div>
+        </aside>
+
+        <!-- Active Ticket Thread -->
+        <div class="ticket-thread-panel" id="ticketThreadContainer">
+          <div class="empty-state-card" style="margin: auto;">
+            <div class="empty-icon text-cyan">📩</div>
+            <h3>Selecciona un ticket de la lista</h3>
+            <p class="text-muted">Podrás ver la conversación con el staff y enviar nuevas respuestas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: LOGIN -->
+  <!-- ========================================================================= -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚡ Iniciar Sesión en PCU</h3>
+        <button class="modal-close" onclick="window.app.closeModal('loginModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); window.authManager.login(document.getElementById('loginUsername').value, document.getElementById('loginPassword').value);">
+          <div class="form-group">
+            <label class="form-label">Nombre de Personaje o Correo:</label>
+            <input type="text" id="loginUsername" class="form-input" placeholder="Ej: Marcos_Escobar" required>
+            <span class="form-hint">Formato SA-MP: Nombre_Apellido</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña:</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="neon-btn neon-btn-cyan w-100">
+            Ingresar al Servidor
+          </button>
+        </form>
+
+        <!-- Demo Accounts Quick Switcher -->
+        <div class="demo-users-grid">
+          <button class="demo-user-btn" onclick="window.authManager.quickDemoLogin('Marcos_Escobar')">
+            <span class="demo-user-avatar">👮</span>
+            <div>
+              <span class="demo-user-name">Marcos_Escobar</span>
+              <span class="demo-user-role text-pink">Staff / LSPD Leader</span>
+            </div>
+          </button>
+          <button class="demo-user-btn" onclick="window.authManager.quickDemoLogin('Dante_Vance')">
+            <span class="demo-user-avatar">🕴️</span>
+            <div>
+              <span class="demo-user-name">Dante_Vance</span>
+              <span class="demo-user-role text-yellow">VIP Diamante / Cartel</span>
+            </div>
+          </button>
+          <button class="demo-user-btn" onclick="window.authManager.quickDemoLogin('Tommy_Vercetti')">
+            <span class="demo-user-avatar">🟣</span>
+            <div>
+              <span class="demo-user-name">Tommy_Vercetti</span>
+              <span class="demo-user-role text-purple">Ballas Gangster</span>
+            </div>
+          </button>
+          <button class="demo-user-btn" onclick="window.authManager.quickDemoLogin('Lucas_Gomez')">
+            <span class="demo-user-avatar">👤</span>
+            <div>
+              <span class="demo-user-name">Lucas_Gomez</span>
+              <span class="demo-user-role text-cyan">Civil / Nivel 3</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="text-muted" style="font-size: 0.85rem; margin-right: auto;">¿No tienes cuenta?</span>
+        <button class="neon-btn-small neon-btn-pink" onclick="window.app.closeModal('loginModal'); window.app.openModal('registerModal');">
+          Crear Cuenta Nueva
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: REGISTER WIZARD (MULTI-STEP + QUIZ) -->
+  <!-- ========================================================================= -->
+  <div id="registerModal" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3>📝 Registro & Certificación de Rol</h3>
+        <button class="modal-close" onclick="window.app.closeModal('registerModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step Indicators -->
+        <div class="wizard-steps">
+          <div class="wizard-step-node active" id="regStepNode_1">
+            <div class="node-circle">1</div>
+            <span class="node-label">Cuenta</span>
+          </div>
+          <div class="wizard-step-node" id="regStepNode_2">
+            <div class="node-circle">2</div>
+            <span class="node-label">Personaje</span>
+          </div>
+          <div class="wizard-step-node" id="regStepNode_3">
+            <div class="node-circle">3</div>
+            <span class="node-label">Certificación</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: ACCOUNT CREDENTIALS -->
+        <div id="regStep_1">
+          <div class="form-group">
+            <label class="form-label">Nombre del Personaje (Formato Rol):</label>
+            <input type="text" id="regUsername" class="form-input" placeholder="Ej: Santiago_Morales">
+            <span class="form-hint">Debe ser Nombre_Apellido con iniciales mayúsculas y sin números.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo Electrónico:</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="tu_correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña:</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Mínimo 6 caracteres">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirmar Contraseña:</label>
+            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Repite tu contraseña">
+          </div>
+          <button class="neon-btn neon-btn-cyan w-100 mt-2" onclick="handleRegStep1()">
+            Siguiente Paso: Configurar Personaje →
+          </button>
+        </div>
+
+        <!-- STEP 2: CHARACTER BACKGROUND & SKIN -->
+        <div id="regStep_2" class="hidden">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label class="form-label">Edad (18 - 80 años):</label>
+              <input type="number" id="regAge" class="form-input" value="23" min="18" max="80">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Género:</label>
+              <select id="regGender" class="form-select">
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ciudad de Origen:</label>
+            <select id="regOrigin" class="form-select">
+              <option value="Los Santos">Los Santos (San Andreas)</option>
+              <option value="Las Venturas">Las Venturas</option>
+              <option value="San Fierro">San Fierro</option>
+              <option value="Red County">Red County / Zona Rural</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Selecciona tu Skin Inicial:</label>
+            <div class="skin-selector-grid" id="regSkinSelectorGrid"></div>
+            <input type="hidden" id="regSelectedSkinId" value="0">
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="neon-btn-small neon-btn-purple w-100" onclick="goToRegStep(1)">
+              ← Volver
+            </button>
+            <button class="neon-btn neon-btn-cyan w-100" onclick="handleRegStep2()">
+              Ir al Examen de Certificación →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: CERTIFICATION QUIZ -->
+        <div id="regStep_3" class="hidden">
+          <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Para garantizar la calidad de rol en Xatu RP, responde correctamente al menos 4 de las 5 preguntas normativas.
+          </p>
+          <div id="regQuizQuestionsContainer"></div>
+
+          <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+            <button class="neon-btn-small neon-btn-purple w-100" onclick="goToRegStep(2)">
+              ← Volver
+            </button>
+            <button class="neon-btn neon-btn-green w-100" onclick="handleRegFinalize()">
+              ✨ Finalizar y Certificar Cuenta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: CHECKOUT / RECARGA -->
+  <!-- ========================================================================= -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💳 Pasarela de Pago Segura</h3>
+        <button class="modal-close" onclick="window.app.closeModal('checkoutModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="ranking-card" style="margin-bottom: 1.25rem;">
+          <span class="form-hint">Concepto a Adquirir:</span>
+          <h4 id="checkoutItemTitle" class="text-cyan">Membresía VIP Oro</h4>
+          <span class="form-hint" style="margin-top: 6px;">Total a Pagar:</span>
+          <strong id="checkoutItemPrice" class="text-green" style="font-size: 1.4rem;">$19.99 USD</strong>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Método de Pago:</label>
+          <select class="form-select">
+            <option>💳 Tarjeta de Crédito / Débito (Visa, Mastercard, Amex)</option>
+            <option>🅿️ PayPal Express Checkout</option>
+            <option>₿ Criptomonedas (USDT TRC20, Bitcoin, Ethereum)</option>
+            <option>🏪 MercadoPago / OXXO Pay</option>
+          </select>
+        </div>
+
+        <p class="form-hint" style="margin-bottom: 1.5rem;">
+          🔒 Pago encriptado de 256 bits. La activación de monedas o rango VIP es instantánea tras la confirmación.
+        </p>
+
+        <button class="neon-btn neon-btn-green w-100" onclick="window.shopManager.confirmCheckout()">
+          ✅ Confirmar y Acreditar al Personaje
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: COINS TOP-UP -->
+  <!-- ========================================================================= -->
+  <div id="coinsModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💎 Recargar Xatu Coins (XC)</h3>
+        <button class="modal-close" onclick="window.app.closeModal('coinsModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="features-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0;">
+          <div class="feature-card" style="padding: 1rem; text-align: center; cursor: pointer;" onclick="window.shopManager.buyCoinsPack(500, '$4.99')">
+            <div class="feature-icon text-cyan" style="font-size: 1.8rem; margin-bottom: 4px;">💎</div>
+            <h4>500 XC</h4>
+            <span class="text-green font-heading font-bold">$4.99 USD</span>
+          </div>
+          <div class="feature-card" style="padding: 1rem; text-align: center; cursor: pointer;" onclick="window.shopManager.buyCoinsPack(1200, '$9.99')">
+            <div class="feature-icon text-cyan" style="font-size: 1.8rem; margin-bottom: 4px;">💎</div>
+            <h4>1,200 XC</h4>
+            <span class="text-green font-heading font-bold">$9.99 USD</span>
+          </div>
+          <div class="feature-card" style="padding: 1rem; text-align: center; cursor: pointer;" onclick="window.shopManager.buyCoinsPack(2500, '$19.99')">
+            <div class="feature-icon text-pink" style="font-size: 1.8rem; margin-bottom: 4px;">💎</div>
+            <h4>2,500 XC</h4>
+            <span class="text-green font-heading font-bold">$19.99 USD</span>
+          </div>
+          <div class="feature-card" style="padding: 1rem; text-align: center; cursor: pointer;" onclick="window.shopManager.buyCoinsPack(6000, '$39.99')">
+            <div class="feature-icon text-yellow" style="font-size: 1.8rem; margin-bottom: 4px;">👑</div>
+            <h4>6,000 XC</h4>
+            <span class="text-green font-heading font-bold">$39.99 USD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: FACTION APPLY -->
+  <!-- ========================================================================= -->
+  <div id="factionApplyModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="applyFactionTitle">📋 Solicitud de Ingreso Faccionario</h3>
+        <button class="modal-close" onclick="window.app.closeModal('factionApplyModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nombre del Personaje Solicitante:</label>
+          <input type="text" id="applyCharName" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tiempo de Juego / Experiencia:</label>
+          <input type="text" id="applyCharHours" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Por qué deseas unirte a esta facción? (Motivación IC):</label>
+          <textarea id="applyReasonInput" class="form-textarea" rows="3" placeholder="Detalla la historia de tu personaje y por qué busca ingresar..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tu Usuario de Discord (OOC):</label>
+          <input type="text" id="applyDiscordInput" class="form-input" placeholder="Ej: marcos_dev">
+        </div>
+        <button class="neon-btn neon-btn-cyan w-100" onclick="window.factionsManager.submitApplication(document.getElementById('applyReasonInput').value, document.getElementById('applyDiscordInput').value)">
+          🚀 Enviar Currículum Oficial
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: CREATE TICKET -->
+  <!-- ========================================================================= -->
+  <div id="createTicketModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎫 Abrir Ticket de Soporte</h3>
+        <button class="modal-close" onclick="window.app.closeModal('createTicketModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Asunto Principal:</label>
+          <input type="text" id="ticketSubjectInput" class="form-input" placeholder="Ej: Duda con licencia de armas">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoría:</label>
+          <select id="ticketCategoryInput" class="form-select">
+            <option>Dudas Generales</option>
+            <option>Reporte de Jugador</option>
+            <option>Bug / Error Técnico</option>
+            <option>Donaciones y Tienda VIP</option>
+            <option>Apelación de Sanción</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensaje / Detalle de la Solicitud:</label>
+          <textarea id="ticketMessageInput" class="form-textarea" rows="4" placeholder="Explica detalladamente la situación..."></textarea>
+        </div>
+        <button class="neon-btn neon-btn-cyan w-100" onclick="window.ticketsManager.createTicket(document.getElementById('ticketSubjectInput').value, document.getElementById('ticketCategoryInput').value, document.getElementById('ticketMessageInput').value)">
+          📨 Enviar al Equipo de Staff
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ROULETTE WINNER -->
+  <!-- ========================================================================= -->
+  <div id="rouletteWinModal" class="modal-overlay hidden">
+    <div class="modal-card" style="text-align: center;">
+      <div class="modal-header" style="justify-content: center;">
+        <h3 class="text-yellow">🎉 ¡PREMIO GANADO EN LA RULETA! 🎉</h3>
+      </div>
+      <div class="modal-body">
+        <div id="rouletteWinIcon" style="font-size: 4.5rem; margin-bottom: 1rem; filter: drop-shadow(0 0 20px #ff007f);">🎁</div>
+        <h2 id="rouletteWinText" class="text-cyan" style="margin-bottom: 1rem;">$500,000 IC</h2>
+        <p class="text-muted" style="margin-bottom: 1.5rem;">
+          Tu recompensa ha sido depositada automáticamente en la cuenta de tu personaje.
+        </p>
+        <button class="neon-btn neon-btn-green" onclick="window.app.closeModal('rouletteWinModal'); window.app.switchTab('pcu');">
+          🎒 Ver en mi Panel PCU
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER -->
+  <!-- ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-icon-box"><span>⚡</span></div>
+            <div class="brand-text-wrap">
+              <h2>XATU<span>RP</span></h2>
+              <span class="brand-tagline">SAN ANDREAS ROLEPLAY</span>
+            </div>
+          </div>
+          <p>
+            Comunidad líder en San Andreas Multiplayer desde 2024. Diseñado para ofrecer una experiencia inmersiva, limpia y con estética Cyberpunk Neon.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#pcu">Panel PCU</a></li>
+            <li><a href="#map">Radar GPS</a></li>
+            <li><a href="#roulette">Ruleta Diaria</a></li>
+            <li><a href="#shop">Tienda VIP</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Comunidad</h4>
+          <ul class="footer-links">
+            <li><a href="#factions">Facciones</a></li>
+            <li><a href="#rules">Normativas de Rol</a></li>
+            <li><a href="#news">Novedades & Parches</a></li>
+            <li><a href="#support">Soporte Técnico</a></li>
+            <li><a href="https://discord.gg/xaturp" target="_blank">Discord Oficial</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Servidor</h4>
+          <p class="text-cyan" style="font-family: monospace; font-size: 0.95rem; margin-bottom: 6px;">IP: play.xaturp.com:7777</p>
+          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 12px;">Cliente: SA-MP 0.3.7-R5</p>
+          <button class="neon-btn-small neon-btn-cyan" onclick="window.app.copyServerIP()">
+            📋 Copiar IP
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Xatu Roleplay. Todos los derechos reservados. Grand Theft Auto y SA-MP son marcas registradas de Rockstar Games y SA-MP Team respectivamente.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pcu.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/roulette.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/factions.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/tickets.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Inline Helper for Register Wizard Steps -->
+  <script>
+    function renderSkinSelector() {
+      const grid = document.getElementById('regSkinSelectorGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      window.XATU_DATA.skins.forEach((skin, idx) => {
+        const card = document.createElement('div');
+        card.className = `skin-choice-card ${idx === 0 ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="skin-choice-avatar">${skin.avatar}</div>
+          <div class="skin-choice-id">ID: ${skin.id}</div>
+          <div class="skin-choice-name">${skin.name}</div>
+        `;
+        card.onclick = () => {
+          window.soundEngine.playClick();
+          document.querySelectorAll('.skin-choice-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          document.getElementById('regSelectedSkinId').value = skin.id;
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('regQuizQuestionsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      window.XATU_DATA.quizQuestions.forEach((q, qIdx) => {
+        const box = document.createElement('div');
+        box.className = 'quiz-question-card';
+        box.innerHTML = `
+          <div class="quiz-question-text">${qIdx + 1}. ${q.question}</div>
+          <div class="quiz-options">
+            ${q.options.map(opt => `
+              <label class="quiz-option-label">
+                <input type="radio" name="quiz_q_${q.id}" value="${opt.id}">
+                <span>${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function goToRegStep(step) {
+      window.soundEngine.playClick();
+      [1, 2, 3].forEach(s => {
+        const sec = document.getElementById(`regStep_${s}`);
+        const node = document.getElementById(`regStepNode_${s}`);
+        if (sec) sec.classList.toggle('hidden', s !== step);
+        if (node) {
+          node.classList.toggle('active', s === step);
+          node.classList.toggle('completed', s < step);
+        }
+      });
+    }
+
+    function handleRegStep1() {
+      const user = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const pass = document.getElementById('regPassword').value;
+      const passConf = document.getElementById('regPasswordConfirm').value;
+
+      const res = window.authManager.registerStep1(user, email, pass, passConf);
+      if (res.success) {
+        window.soundEngine.playSuccess();
+        renderSkinSelector();
+        goToRegStep(2);
+      } else {
+        window.soundEngine.playError();
+        window.app.showToast(res.message, 'error');
+      }
+    }
+
+    function handleRegStep2() {
+      const age = document.getElementById('regAge').value;
+      const gender = document.getElementById('regGender').value;
+      const origin = document.getElementById('regOrigin').value;
+      const skinId = document.getElementById('regSelectedSkinId').value;
+
+      const res = window.authManager.registerStep2(age, gender, origin, skinId);
+      if (res.success) {
+        window.soundEngine.playSuccess();
+        renderQuizQuestions();
+        goToRegStep(3);
+      } else {
+        window.soundEngine.playError();
+        window.app.showToast(res.message, 'error');
+      }
+    }
+
+    function handleRegFinalize() {
+      const answers = {};
+      window.XATU_DATA.quizQuestions.forEach(q => {
+        const selected = document.querySelector(`input[name="quiz_q_${q.id}"]:checked`);
+        if (selected) {
+          answers[q.id] = selected.value;
+        }
+      });
+
+      if (Object.keys(answers).length < window.XATU_DATA.quizQuestions.length) {
+        window.soundEngine.playError();
+        window.app.showToast('Por favor responde a todas las preguntas de la certificación.', 'warning');
+        return;
+      }
+
+      const res = window.authManager.finalizeRegistration(answers);
+      if (!res.success) {
+        window.app.showToast(res.message, 'error');
+      }
+    }
+
+    // Populate News view as well
+    document.addEventListener('DOMContentLoaded', () => {
+      const newsCont = document.getElementById('newsDetailedContainer');
+      if (newsCont && window.XATU_DATA && window.XATU_DATA.changelogs) {
+        newsCont.innerHTML = window.XATU_DATA.changelogs.map(ch => `
+          <div class="ranking-card" style="padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="badge-version" style="background: ${ch.color}22; color: ${ch.color}; border: 1px solid ${ch.color}; padding: 4px 10px; border-radius: 4px; font-weight: bold;">${ch.tag}</span>
+              <span class="text-muted">${ch.date}</span>
+            </div>
+            <h2 class="text-cyan" style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1rem;">${ch.version}</h2>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              ${ch.highlights.map(h => `<li style="display: flex; gap: 8px;"><span class="text-pink">⚡</span> <span>${h}</span></li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>
